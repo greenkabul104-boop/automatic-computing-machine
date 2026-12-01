@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royaye Bartar AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial;
+background:#101b18;
+color:#fff;
+text-align:center;
+padding:25px 15px;
+}
+.card{
+max-width:500px;
+margin:35px auto;
+padding:25px;
+background:#1d3029;
+border:1px solid #b99a50;
+border-radius:18px;
+}
+h1{color:#e5c46b;font-size:27px}
+p{color:#d7d7d7;line-height:2}
+textarea{
+width:100%;
+height:140px;
+padding:15px;
+border-radius:12px;
+border:1px solid #c5a85c;
+font-size:16px;
+font-family:Tahoma;
+direction:rtl;
+}
+button{
+width:100%;
+padding:15px;
+margin-top:15px;
+border:0;
+border-radius:10px;
+background:#c5a85c;
+color:#172019;
+font-size:17px;
+font-weight:bold;
+}
+#result{
+margin-top:20px;
+line-height:2;
+color:#f2dfaa;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🌙 رؤیای برتر AI</h1>
+<p>به دنیای تعبیر و بررسی خواب خوش آمدید</p>
+<textarea id="dream" placeholder="خواب خود را اینجا بنویسید..."></textarea>
+<button onclick="interpretDream()">تعبیر خواب من</button>
+<div id="result"></div>
+</div>
+<script>
+async function interpretDream(){
+const dream=document.getElementById("dream").value.trim();
+const result=document.getElementById("result");
+if(!dream){
+result.innerText="لطفاً خواب خود را بنویسید.";
+return;
+}
+result.innerText="در حال بررسی خواب شما...";
+try{
+const response=await fetch("/api");
+const data=await response.json();
+result.innerText="خواب شما ثبت شد. موتور تعبیر هوشمند در مرحله اتصال است.";
+}catch(error){
+result.innerText="ارتباط با سرور برقرار نشد.";
+}
+}
+</script>
+</body>
+</html>
