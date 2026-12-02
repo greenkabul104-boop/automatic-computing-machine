@@ -3,79 +3,125 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Royaye Bartar AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رؤیای برتر AI</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
+margin:0;padding:20px 12px;
+background:#101b18;color:white;
 font-family:Tahoma,Arial;
-background:#101b18;
-color:#fff;
-text-align:center;
-padding:25px 15px;
 }
 .card{
-max-width:500px;
-margin:35px auto;
-padding:25px;
-background:#1d3029;
-border:1px solid #b99a50;
+max-width:600px;margin:25px auto;
+padding:24px;background:#1d3029;
+border:1px solid #c5a85c;
 border-radius:18px;
 }
-h1{color:#e5c46b;font-size:27px}
-p{color:#d7d7d7;line-height:2}
-textarea{
-width:100%;
-height:140px;
-padding:15px;
-border-radius:12px;
-border:1px solid #c5a85c;
-font-size:16px;
-font-family:Tahoma;
-direction:rtl;
+h1{color:#e5c46b;text-align:center}
+p{line-height:2;color:#ddd;text-align:center}
+label{display:block;margin:17px 0 8px}
+textarea,input,select{
+width:100%;padding:13px;
+border-radius:9px;border:1px solid #c5a85c;
+font-family:Tahoma;font-size:15px;
+background:#fff;color:#222;
 }
+textarea{height:145px;resize:vertical}
 button{
-width:100%;
-padding:15px;
-margin-top:15px;
-border:0;
-border-radius:10px;
-background:#c5a85c;
-color:#172019;
-font-size:17px;
-font-weight:bold;
+width:100%;padding:15px;margin-top:18px;
+background:#c5a85c;color:#172019;
+border:0;border-radius:10px;
+font-size:17px;font-weight:bold;
 }
 #result{
-margin-top:20px;
-line-height:2;
-color:#f2dfaa;
+margin-top:22px;padding:15px;
+border-radius:10px;background:#14231d;
+line-height:2;white-space:pre-wrap;
 }
+.note{font-size:12px;color:#d8c58d}
 </style>
 </head>
 <body>
 <div class="card">
+
 <h1>🌙 رؤیای برتر AI</h1>
-<p>به دنیای تعبیر و بررسی خواب خوش آمدید</p>
-<textarea id="dream" placeholder="خواب خود را اینجا بنویسید..."></textarea>
-<button onclick="interpretDream()">تعبیر خواب من</button>
-<div id="result"></div>
+<p>سامانه جامع بررسی و تعبیر خواب</p>
+
+<label>شرح کامل خواب خود را بنویسید:</label>
+<textarea id="dream" placeholder="تمام جزئیات خواب را بنویسید..."></textarea>
+
+<label>احساس شما هنگام خواب:</label>
+<select id="feeling">
+<option value="نامشخص">انتخاب کنید</option>
+<option>آرامش</option>
+<option>ترس</option>
+<option>خوشحالی</option>
+<option>اندوه</option>
+<option>تعجب</option>
+<option>اضطراب</option>
+</select>
+
+<label>زمان دیدن خواب:</label>
+<select id="time">
+<option>نامشخص</option>
+<option>اوایل شب</option>
+<option>نیمه شب</option>
+<option>نزدیک صبح</option>
+<option>بعد از نماز صبح</option>
+</select>
+
+<label>آیا این خواب تکرار شده است؟</label>
+<select id="repeat">
+<option>خیر</option>
+<option>بلی</option>
+<option>گاهی تکرار می‌شود</option>
+</select>
+
+<button onclick="interpretDream()">🔍 بررسی و تعبیر خواب</button>
+
+<div id="result">نتیجه تحلیل خواب شما اینجا نمایش داده می‌شود.</div>
+
+<p class="note">
+علم غیب مخصوص خداوند است. تعبیرها احتمالی‌اند و هیچ نتیجه‌ای پیشگویی قطعی نیست.
+</p>
+
 </div>
+
 <script>
 async function interpretDream(){
+
 const dream=document.getElementById("dream").value.trim();
 const result=document.getElementById("result");
+
 if(!dream){
-result.innerText="لطفاً خواب خود را بنویسید.";
+result.innerText="لطفاً ابتدا خواب خود را بنویسید.";
 return;
 }
-result.innerText="در حال بررسی خواب شما...";
+
+result.innerText="در حال بررسی خواب شما... لطفاً صبر کنید.";
+
 try{
-const response=await fetch("/api");
+const response=await fetch("/api",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+dream:dream,
+feeling:document.getElementById("feeling").value,
+time:document.getElementById("time").value,
+repeat:document.getElementById("repeat").value
+})
+});
+
+if(!response.ok) throw new Error("Server error");
+
 const data=await response.json();
-result.innerText="خواب شما ثبت شد. موتور تعبیر هوشمند در مرحله اتصال است.";
+
+result.innerText=data.interpretation || data.message ||
+"پاسخ سرور دریافت شد، اما قالب نتیجه هنوز تنظیم نشده است.";
+
 }catch(error){
-result.innerText="ارتباط با سرور برقرار نشد.";
+result.innerText="موتور هوشمند هنوز به سرور متصل نشده است. مرحله اتصال در حال تکمیل است.";
 }
 }
 </script>
